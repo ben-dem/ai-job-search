@@ -56,6 +56,12 @@ async function api(path, options) {
     ...options,
     headers: options?.body ? { "Content-Type": "application/json" } : undefined,
   })
+  if (res.status === 401) {
+    // The session expired while the page was open; the login page is the only
+    // useful next step.
+    location.href = "/login"
+    throw new Error("session expired")
+  }
   const data = await res.json().catch(() => ({}))
   if (!res.ok) throw new Error(data.error ?? `${res.status} ${res.statusText}`)
   return data
@@ -86,6 +92,7 @@ const state = {
   documents: [],
   reports: [],
   profile: null,
+  session: { enabled: false, user: null },
   jobFilters: { search: "", status: "all", fit: "all", minScore: 0, sort: "score" },
   appFilter: "open",
 }
@@ -106,6 +113,8 @@ async function loadAll() {
   state.documents = documents.documents
   state.reports = reports.reports
   state.profile = await api("/api/profile").then((d) => d.profile).catch(() => null)
+  state.session = await api("/api/session").catch(() => ({ enabled: false, user: null }))
+  renderSessionControl()
 
   document.getElementById("brand-sub").textContent = meta.demo
     ? "sample data"
@@ -114,6 +123,25 @@ async function loadAll() {
       : "workspace"
   document.getElementById("nav-jobs").textContent = state.jobs.length || ""
   document.getElementById("nav-apps").textContent = summary.applications.open || ""
+}
+
+/** Sign-out control, shown only on deployments that require a sign-in. */
+function renderSessionControl() {
+  const foot = document.querySelector(".sidebar-foot")
+  document.getElementById("signout")?.remove()
+  if (!state.session?.enabled) return
+  const form = h(
+    "form",
+    { id: "signout", method: "post", action: "/auth/logout" },
+    h("button", {
+      class: "ghost-btn",
+      type: "submit",
+      style: "width:100%",
+      title: state.session.user ? `Signed in as ${state.session.user}` : "Sign out",
+      text: "⏻ Sign out",
+    }),
+  )
+  foot.insertBefore(form, foot.firstChild)
 }
 
 /* ------------------------------------------------------------- dashboard */

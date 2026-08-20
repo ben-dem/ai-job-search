@@ -74,3 +74,7 @@ upskill/*.md
 .agents/**/node_modules/
 .agents/**/*.log
 .agents/usage/
+
+# Deployment secrets (server-side only)
+.env
+webapp/deploy/.env

@@ -1,0 +1,78 @@
+# Job search dashboard on bendata.fr, behind an existing Traefik.
+#
+#   docker compose -f webapp/deploy/docker-compose.yml --env-file webapp/deploy/.env up -d
+#
+# Assumes a Traefik already owns :80/:443 on this host and watches the
+# `traefik-public` network (the aubaine stack's Traefik does exactly this).
+# On a host without one, bring up docker-compose.traefik.yml first — it creates
+# that network and the certificate resolver this file references.
+#
+# The image carries no personal data: the workspace arrives as the DATA_DIR
+# mount, read-write because the dashboard writes job triage status and tracker
+# rows.
+
+# Explicit project name: without it Compose uses the directory name ("deploy"),
+# which says nothing on a host running several stacks.
+name: jobsearch
+
+services:
+  webapp:
+    image: ${WEBAPP_IMAGE:-ghcr.io/ben-dem/ai-job-search/webapp}:${IMAGE_TAG:-latest}
+    # Kept so `docker compose up --build` works as a from-source bootstrap on a
+    # fresh host or when GHCR is unreachable. The CI deploy passes --no-build.
+    build:
+      context: ../..
+      dockerfile: webapp/deploy/Dockerfile
+    container_name: jobsearch_webapp
+    env_file:
+      - .env
+    environment:
+      - HOST=0.0.0.0
+      - PORT=4317
+      - JOBSEARCH_ROOT=/data
+      # The OAuth redirect URI is built from this, so it must match the address
+      # the browser actually used, scheme included.
+      - PUBLIC_URL=https://${DOMAIN:?set DOMAIN in webapp/deploy/.env}
+      # Behind Traefik the socket address is the proxy's; the real client IP
+      # (which the login throttle counts against) is in X-Forwarded-For.
+      - TRUST_PROXY=1
+    volumes:
+      # The workspace: seen_jobs.json, the tracker, cv/, cover_letters/,
+      # documents/, upskill/, CLAUDE.md, salary_data.json.
+      - ${DATA_DIR:?set DATA_DIR in webapp/deploy/.env}:/data
+    networks:
+      - traefik-public
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.jobsearch.rule=Host(`${DOMAIN}`)"
+      - "traefik.http.routers.jobsearch.entrypoints=websecure"
+      - "traefik.http.routers.jobsearch.tls.certresolver=${CERT_RESOLVER:-letsencrypt}"
+      # Defaults to this stack's own headers middleware. Deploying next to a
+      # stack that already runs CrowdSec, prepend its bouncer here, e.g.
+      # JOBSEARCH_MIDDLEWARES=aubaine-crowdsec@docker,jobsearch-headers@docker
+      - "traefik.http.routers.jobsearch.middlewares=${JOBSEARCH_MIDDLEWARES:-jobsearch-headers@docker}"
+      - "traefik.http.services.jobsearch.loadbalancer.server.port=4317"
+      # Explicit because the container may sit on more than one network later;
+      # without it Traefik can pick an unreachable IP and every request 504s.
+      - "traefik.docker.network=traefik-public"
+      # Security headers. HSTS is safe here: the router is HTTPS-only and the
+      # dashboard has no plain-HTTP mode in production.
+      - "traefik.http.middlewares.jobsearch-headers.headers.stsSeconds=31536000"
+      - "traefik.http.middlewares.jobsearch-headers.headers.stsIncludeSubdomains=true"
+      - "traefik.http.middlewares.jobsearch-headers.headers.contentTypeNosniff=true"
+      - "traefik.http.middlewares.jobsearch-headers.headers.browserXssFilter=true"
+      - "traefik.http.middlewares.jobsearch-headers.headers.referrerPolicy=strict-origin-when-cross-origin"
+      - "traefik.http.middlewares.jobsearch-headers.headers.frameDeny=true"
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256M
+
+networks:
+  traefik-public:
+    # Created by whichever stack runs Traefik on this host. Unprefixed name so
+    # it matches Traefik's --providers.docker.network=traefik-public literally.
+    external: true
+    name: traefik-public

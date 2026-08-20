@@ -18,13 +18,17 @@ Usage:
 """
 
 import json
+import os
 import sys
 import re
 import argparse
 import unicodedata
 from pathlib import Path
 
-DATA_FILE = Path(__file__).parent / "salary_data.json"
+# Next to the script by default. SALARY_DATA_FILE overrides it for layouts
+# where the data lives apart from the code - e.g. the web dashboard's container,
+# where the repo is baked into the image and personal data is a mounted volume.
+DATA_FILE = Path(os.environ.get("SALARY_DATA_FILE") or Path(__file__).parent / "salary_data.json")
 
 # Common Danish <-> anglicized spelling variants
 SPELLING_VARIANTS = {

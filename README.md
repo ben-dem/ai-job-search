@@ -150,6 +150,13 @@ Zero runtime dependencies (Bun's built-in server, plain ES modules in the
 browser) and loopback-only by default, because it serves personal data without
 authentication. See [`webapp/README.md`](webapp/README.md).
 
+It can also be **deployed to your own domain**: `webapp/deploy/` ships a Docker
+image, Traefik-labelled compose files with automatic TLS, and a GitHub Actions
+workflow that builds to GHCR and pulls on the host. A deployed instance always
+requires a sign-in — password, Google (email-allowlisted), or both — and the
+server refuses to start bound publicly with real data and no way to
+authenticate. See [`webapp/deploy/README.md`](webapp/deploy/README.md).
+
 ## File structure
 
 ```
@@ -212,6 +219,7 @@ ai-job-search/
 │   ├── src/                           # Bun server: JSON API over the data files
 │   ├── public/                        # Front-end (no build step)
 │   ├── sample-data/                   # Demo fixtures for `--demo`
+│   ├── deploy/                        # Docker image, Traefik compose, deploy docs
 │   └── README.md                      # Dashboard usage and what it writes
 ├── job_scraper/                       # Scraper state (seen jobs, results)
 ├── upskill/                           # /upskill report output (markdown reports per run)

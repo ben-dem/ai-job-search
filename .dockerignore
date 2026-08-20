@@ -1,0 +1,16 @@
+# Allowlist, not blocklist: this repo is a personal workspace, so the default
+# is "nothing enters the build context" and the image can only contain what is
+# named below. A new personal-data folder is therefore excluded by default
+# rather than silently baked into a published image.
+*
+
+!webapp/package.json
+!webapp/tsconfig.json
+!webapp/src
+!webapp/public
+!webapp/sample-data
+!salary_lookup.py
+
+# Re-exclusions inside the allowlisted paths.
+**/node_modules
+**/*.log

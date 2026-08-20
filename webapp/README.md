@@ -51,12 +51,30 @@ drifts out of sync with the CV and cover-letter templates that read it.
 |---|---|---|
 | `PORT` | `4317` | Listening port |
 | `HOST` | `127.0.0.1` | Bind address |
+| `JOBSEARCH_ROOT` | the repo | Workspace to read; a deployment points this at a mounted volume |
 | `JOBSEARCH_DEMO` | unset | `1` is the same as `--demo` |
+| `PUBLIC_URL` | `http://<host>:<port>` | Absolute base URL; the Google redirect URI is built from it |
+| `AUTH_SECRET` | — | Signs session cookies (32+ chars). Required once a sign-in method is set |
+| `AUTH_PASSWORD_HASH` | — | Argon2 hash from `bun run webapp/src/hash-password.ts` |
+| `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | — | Google sign-in |
+| `AUTH_ALLOWED_EMAILS` | — | Comma-separated allowlist, **required** with Google |
+| `AUTH_SESSION_TTL` | `1209600` | Session lifetime, seconds |
+| `TRUST_PROXY` | unset | `1` behind a reverse proxy, so the login throttle counts the real client IP |
 
-The dashboard has **no authentication** and serves personal data — salary
-lookups, rejections, draft letters. It binds to loopback by default; setting
-`HOST` to anything else exposes all of that to your network, and the server
-prints a warning when you do.
+Locally the dashboard has **no authentication**: it binds to loopback, which is
+the only thing keeping personal data — salary lookups, rejections, draft
+letters — private. That is fine on a laptop and not fine on a domain, so the
+server **refuses to start** when bound to a non-loopback address with real data
+and no sign-in configured. Configure `AUTH_PASSWORD_HASH` or the Google
+variables (or run `--demo`) to bind publicly.
+
+## Deploying
+
+`deploy/` holds a Docker image, Traefik-labelled compose files, and a GitHub
+Actions workflow that builds to GHCR and pulls on the host — the same shape as
+the aubaine stack. See [`deploy/README.md`](deploy/README.md), which also
+states the threat model plainly, including what this setup does *not* protect
+against.
 
 ## Demo mode
 
@@ -85,11 +103,14 @@ webapp/
 ├── src/
 │   ├── server.ts        # Bun.serve: API + static files
 │   ├── api.ts           # (Request, Workspace) -> Response, testable without a socket
+│   ├── auth.ts          # sessions, password + Google sign-in, throttle
+│   ├── auth-routes.ts   # login page, /auth/*, the route guard
 │   ├── config.ts        # paths, demo workspace, bind address
 │   ├── lib/csv.ts       # RFC 4180 parse/serialize for the tracker
 │   └── data/            # one module per file the framework owns
-├── public/              # index.html, app.js, markdown.js, styles.css — no build step
+├── public/              # index.html, login.html, app.js, markdown.js, styles.css
 ├── sample-data/         # demo fixtures
+├── deploy/              # Dockerfile, compose (Traefik), Makefile, .env.example
 └── tests/               # bun test
 ```
 

@@ -3,10 +3,11 @@
 //
 // The tool is bring-your-own-data: without salary_data.json it exits 1 with a
 // setup message, which is the common case for a fresh clone and is reported as
-// "not configured", not as a failure.
+// "not configured", not as a failure. Same for a container image without a
+// Python interpreter — the feature degrades, the dashboard does not.
 
 import { existsSync } from "node:fs"
-import { paths, REPO_ROOT, type Workspace } from "../config.ts"
+import { paths, type Workspace } from "../config.ts"
 
 export interface SalaryResult {
   configured: boolean
@@ -22,29 +23,37 @@ export async function lookupSalary(
   company: string,
   city?: string,
 ): Promise<SalaryResult> {
-  const script = paths(ws).salaryScript
-  if (!existsSync(script)) {
+  const { salaryScript, salaryData } = paths(ws)
+  if (!existsSync(salaryScript)) {
     return { configured: false, results: [], message: "salary_lookup.py not found" }
   }
-  if (!existsSync(`${REPO_ROOT}/salary_data.json`)) {
+  if (!existsSync(salaryData)) {
     return {
       configured: false,
       results: [],
       message:
-        "No salary_data.json in the repo. See tools/README_SALARY_TOOL.md to add your own dataset.",
+        "No salary_data.json in the workspace. See tools/README_SALARY_TOOL.md to add your own dataset.",
     }
   }
 
   // Arguments are passed as an argv array — never interpolated into a shell —
   // so a company name with quotes or semicolons is just a string.
-  const args = [script, company, "--json"]
+  const args = [salaryScript, company, "--json"]
   if (city) args.push("--city", city)
 
-  const proc = Bun.spawn(["python3", ...args], {
-    cwd: REPO_ROOT,
-    stdout: "pipe",
-    stderr: "pipe",
-  })
+  let proc
+  try {
+    proc = Bun.spawn(["python3", ...args], {
+      // SALARY_DATA_FILE lets the dataset live away from the script, which is
+      // what a container does: code in the image, personal data on a volume.
+      env: { ...process.env, SALARY_DATA_FILE: salaryData },
+      stdout: "pipe",
+      stderr: "pipe",
+    })
+  } catch {
+    return { configured: false, results: [], message: "python3 is not available on this host" }
+  }
+
   const [stdout, stderr, code] = await Promise.all([
     new Response(proc.stdout).text(),
     new Response(proc.stderr).text(),

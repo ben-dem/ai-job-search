@@ -1,0 +1,52 @@
+# Standalone Traefik, for a host that does not already have one.
+#
+#   docker compose -f webapp/deploy/docker-compose.traefik.yml \
+#     --env-file webapp/deploy/.env -p traefik up -d
+#
+# Run once, as its own project. It creates the `traefik-public` network and the
+# `letsencrypt` certificate resolver that docker-compose.yml expects, then stays
+# up across dashboard deploys. Skip this file entirely when another stack on the
+# host (e.g. aubaine) already runs Traefik — two of them cannot both hold :443.
+
+services:
+  traefik:
+    image: traefik:v3.7
+    container_name: traefik
+    command:
+      - "--providers.docker=true"
+      # Nothing is routed unless it opts in with traefik.enable=true.
+      - "--providers.docker.exposedbydefault=false"
+      - "--providers.docker.network=traefik-public"
+      - "--entrypoints.web.address=:80"
+      - "--entrypoints.websecure.address=:443"
+      - "--entrypoints.web.http.redirections.entrypoint.to=websecure"
+      - "--entrypoints.web.http.redirections.entrypoint.scheme=https"
+      - "--certificatesresolvers.letsencrypt.acme.httpchallenge=true"
+      - "--certificatesresolvers.letsencrypt.acme.httpchallenge.entrypoint=web"
+      - "--certificatesresolvers.letsencrypt.acme.email=${ACME_EMAIL:?set ACME_EMAIL in webapp/deploy/.env}"
+      - "--certificatesresolvers.letsencrypt.acme.storage=/letsencrypt/acme.json"
+      - "--accesslog=true"
+      - "--accesslog.format=json"
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      # Read-only: Traefik needs to watch container labels, nothing more.
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - traefik_letsencrypt:/letsencrypt
+    networks:
+      - traefik-public
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256M
+
+networks:
+  traefik-public:
+    name: traefik-public
+    driver: bridge
+
+volumes:
+  traefik_letsencrypt:
