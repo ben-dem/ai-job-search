@@ -1,0 +1,19 @@
+{
+  "name": "job-search-webapp",
+  "version": "1.0.0",
+  "description": "Local web dashboard over the ai-job-search workspace: scraped jobs, ranked shortlist, application tracker, documents and upskill reports. Zero runtime dependencies.",
+  "type": "module",
+  "main": "src/server.ts",
+  "scripts": {
+    "start": "bun run src/server.ts",
+    "dev": "bun --watch run src/server.ts",
+    "demo": "bun run src/server.ts --demo",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "@types/bun": "latest"
+  }
+}

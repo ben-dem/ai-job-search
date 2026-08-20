@@ -1,0 +1,8 @@
+date,company,sector,role,role_type,channel,status,contact_person,fit_rating,notes,cv_file,cover_letter_file,source
+2026-08-19,Orion Institute,research,"Research Scientist, Climate Models",research,portal,applied,,78,"Submitted via the institute portal; confirmation email received.",cv/main_orion.tex,cover_letters/cover_orion_research_scientist.tex,https://example.com/jobs/orion-research-scientist
+2026-08-12,Northwind Analytics,analytics,"Data Scientist, Forecasting",data science,referral,in_progress,Jo Hartley,81,"Phone screen done 2026-08-18, case study due next week.",cv/main_northwind.tex,cover_letters/cover_northwind_data_scientist.tex,https://example.com/jobs/northwind-data-scientist
+2026-07-28,Meridian Health,healthtech,Data Engineer,engineering,portal,rejected,,61,"Rejected after screening — they wanted production dbt experience.",,,https://example.com/jobs/meridian-data-engineer
+2026-07-14,Vela Consulting,consulting,Analytics Consultant,consulting,portal,interview_only,Sam Iversen,63,"Two rounds, then the role was put on hold. Worth re-checking in autumn.",,,
+2026-06-30,Atlas Capital,finance,Quantitative Analyst,quant,linkedin,no_response,,58,"No reply after 6 weeks.",,,
+2026-06-18,Helios Energy,energy,Machine Learning Engineer,machine learning,linkedin,rejected,,74,"Rejected at final round; feedback was Kubernetes depth.",,,
+2026-05-22,Sable Logistics,logistics,Data Analyst,analytics,portal,offer_declined,Robin Vale,70,"Offer received, declined — commute was 90 minutes each way.",,,
