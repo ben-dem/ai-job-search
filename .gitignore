@@ -63,6 +63,8 @@ documents/applications/**
 
 # Personal job search tracking
 job_search_tracker.csv
+# ...except the web app's demo fixture, which is invented sample data, not personal.
+!webapp/sample-data/job_search_tracker.csv
 
 # Upskill reports (personal output)
 upskill/*.md
@@ -72,3 +74,7 @@ upskill/*.md
 .agents/**/node_modules/
 .agents/**/*.log
 .agents/usage/
+
+# Deployment secrets (server-side only)
+.env
+webapp/deploy/.env

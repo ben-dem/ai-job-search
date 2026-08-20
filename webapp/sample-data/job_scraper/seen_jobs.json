@@ -1,0 +1,169 @@
+{
+  "seen": {
+    "https://example.com/jobs/northwind-data-scientist": {
+      "title": "Data Scientist, Forecasting",
+      "company": "Northwind Analytics",
+      "location": "Copenhagen, DK (hybrid)",
+      "url": "https://example.com/jobs/northwind-data-scientist",
+      "first_seen": "2026-08-18",
+      "deadline": "2026-08-24",
+      "fit": "high",
+      "status": "ranked",
+      "rank_score": 81,
+      "rank_verdict": "Strong Fit",
+      "rank_date": "2026-08-19",
+      "strengths": [
+        "Time-series forecasting is the core of the role and the core of the thesis work",
+        "Python + scikit-learn stack matches the listed tooling exactly",
+        "Hybrid in Copenhagen, inside the stated commute range"
+      ],
+      "gaps": ["No production Kubernetes experience; the posting lists it as nice-to-have"]
+    },
+    "https://example.com/jobs/helios-ml-engineer": {
+      "title": "Machine Learning Engineer",
+      "company": "Helios Energy",
+      "location": "Aarhus, DK",
+      "url": "https://example.com/jobs/helios-ml-engineer",
+      "first_seen": "2026-08-17",
+      "deadline": "2026-09-05",
+      "fit": "high",
+      "status": "ranked",
+      "rank_score": 74,
+      "rank_verdict": "Good Fit",
+      "rank_date": "2026-08-19",
+      "strengths": [
+        "Energy-sector domain overlap with previous project work",
+        "Owns models end to end, which matches the stated preference for breadth"
+      ],
+      "gaps": ["Aarhus office, 3 days on site — outside the daily commute range"]
+    },
+    "https://example.com/jobs/vela-analytics-consultant": {
+      "title": "Analytics Consultant",
+      "company": "Vela Consulting",
+      "location": "Copenhagen, DK",
+      "url": "https://example.com/jobs/vela-analytics-consultant",
+      "first_seen": "2026-08-17",
+      "deadline": "2026-08-21",
+      "fit": "medium",
+      "status": "ranked",
+      "rank_score": 63,
+      "rank_verdict": "Good Fit",
+      "rank_date": "2026-08-19",
+      "strengths": ["Client-facing variety", "Strong training budget mentioned in the posting"],
+      "gaps": ["Billable-hours model; travel-heavy weeks are a stated drain"]
+    },
+    "https://example.com/jobs/atlas-quant-analyst": {
+      "title": "Quantitative Analyst",
+      "company": "Atlas Capital",
+      "location": "Copenhagen, DK",
+      "url": "https://example.com/jobs/atlas-quant-analyst",
+      "first_seen": "2026-08-16",
+      "deadline": "2026-09-12",
+      "fit": "medium",
+      "status": "ranked",
+      "rank_score": 58,
+      "rank_verdict": "Moderate Fit",
+      "rank_date": "2026-08-19",
+      "strengths": ["Heavy statistics component"],
+      "gaps": ["Requires C++ for the pricing library", "Finance domain is new"]
+    },
+    "https://example.com/jobs/meridian-data-engineer": {
+      "title": "Data Engineer",
+      "company": "Meridian Health",
+      "location": "Copenhagen, DK (hybrid)",
+      "url": "https://example.com/jobs/meridian-data-engineer",
+      "first_seen": "2026-08-15",
+      "deadline": "2026-08-26",
+      "fit": "medium",
+      "status": "ranked",
+      "rank_score": 61,
+      "rank_verdict": "Good Fit",
+      "rank_date": "2026-08-19",
+      "strengths": ["Pipeline work already done in the current role", "Mission-driven sector"],
+      "gaps": ["dbt and Airflow are listed as required; exposure so far is incidental"]
+    },
+    "https://example.com/jobs/orion-research-scientist": {
+      "title": "Research Scientist, Climate Models",
+      "company": "Orion Institute",
+      "location": "Copenhagen, DK",
+      "url": "https://example.com/jobs/orion-research-scientist",
+      "first_seen": "2026-08-15",
+      "deadline": "2026-09-30",
+      "fit": "high",
+      "status": "evaluated",
+      "rank_score": 78,
+      "rank_verdict": "Strong Fit",
+      "rank_date": "2026-08-16",
+      "strengths": ["Publication record is directly relevant", "Numerical modelling is the day job"],
+      "gaps": ["Fixed-term 2-year contract"]
+    },
+    "https://example.com/jobs/kestrel-bi-developer": {
+      "title": "BI Developer",
+      "company": "Kestrel Retail",
+      "location": "Roskilde, DK",
+      "url": "https://example.com/jobs/kestrel-bi-developer",
+      "first_seen": "2026-08-14",
+      "deadline": "2026-08-31",
+      "fit": "low",
+      "status": "skipped",
+      "rank_score": 38,
+      "rank_verdict": "Weak Fit",
+      "rank_date": "2026-08-16",
+      "gaps": ["Power BI dashboard maintenance only — no modelling work"]
+    },
+    "https://example.com/jobs/lumen-platform-engineer": {
+      "title": "Platform Engineer",
+      "company": "Lumen Software",
+      "location": "Remote (EU)",
+      "url": "https://example.com/jobs/lumen-platform-engineer",
+      "first_seen": "2026-08-13",
+      "deadline": null,
+      "fit": "low",
+      "status": "skipped",
+      "rank_score": 31,
+      "rank_verdict": "Weak Fit",
+      "rank_date": "2026-08-16",
+      "gaps": ["Pure infrastructure role; no data or modelling component"]
+    },
+    "https://example.com/jobs/sable-applied-scientist": {
+      "title": "Applied Scientist, Demand Planning",
+      "company": "Sable Logistics",
+      "location": "Copenhagen, DK",
+      "url": "https://example.com/jobs/sable-applied-scientist",
+      "first_seen": "2026-08-19",
+      "deadline": "2026-09-08",
+      "fit": "high",
+      "status": "new"
+    },
+    "https://example.com/jobs/pinehill-ds-graduate": {
+      "title": "Graduate Data Scientist",
+      "company": "Pinehill Group",
+      "location": "Copenhagen, DK",
+      "url": "https://example.com/jobs/pinehill-ds-graduate",
+      "first_seen": "2026-08-19",
+      "deadline": "2026-08-23",
+      "fit": "medium",
+      "status": "new"
+    },
+    "https://example.com/jobs/thornbury-ml-intern": {
+      "title": "ML Research Intern",
+      "company": "Thornbury Labs",
+      "location": "Copenhagen, DK",
+      "url": "https://example.com/jobs/thornbury-ml-intern",
+      "first_seen": "2026-08-12",
+      "deadline": "2026-08-10",
+      "fit": "low",
+      "status": "expired"
+    },
+    "https://example.com/jobs/calder-statistician": {
+      "title": "Statistician, Clinical Trials",
+      "company": "Calder Pharma",
+      "location": "Copenhagen, DK",
+      "url": "https://example.com/jobs/calder-statistician",
+      "first_seen": "2026-08-11",
+      "deadline": "2026-09-15",
+      "fit": "medium",
+      "status": "new"
+    }
+  }
+}

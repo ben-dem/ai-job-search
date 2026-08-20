@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" data-theme="auto">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Job Search Dashboard</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>"
+    />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-mark">◎</span>
+          <div>
+            <strong>Job Search</strong>
+            <span class="brand-sub" id="brand-sub">workspace</span>
+          </div>
+        </div>
+
+        <nav id="nav">
+          <button class="nav-item" data-view="dashboard"><span>▤</span> Dashboard</button>
+          <button class="nav-item" data-view="jobs"><span>◈</span> Jobs <em id="nav-jobs"></em></button>
+          <button class="nav-item" data-view="applications">
+            <span>✎</span> Applications <em id="nav-apps"></em>
+          </button>
+          <button class="nav-item" data-view="documents"><span>❐</span> Documents</button>
+          <button class="nav-item" data-view="upskill"><span>↗</span> Upskill</button>
+          <button class="nav-item" data-view="profile"><span>☺</span> Profile</button>
+        </nav>
+
+        <div class="sidebar-foot">
+          <button id="theme-toggle" class="ghost-btn" title="Toggle theme">◐ Theme</button>
+          <button id="refresh" class="ghost-btn" title="Reload data from disk">⟳ Refresh</button>
+          <p class="hint">
+            Data comes from the workspace files the <code>/scrape</code>, <code>/rank</code>,
+            <code>/apply</code> and <code>/outcome</code> commands own.
+          </p>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <h1 id="view-title">Dashboard</h1>
+            <p id="view-sub" class="muted"></p>
+          </div>
+          <div id="view-actions" class="view-actions"></div>
+        </header>
+        <section id="view" class="view" aria-live="polite"></section>
+      </main>
+    </div>
+
+    <div id="drawer" class="drawer" hidden>
+      <div class="drawer-backdrop" data-close></div>
+      <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+        <header>
+          <h2 id="drawer-title"></h2>
+          <button class="ghost-btn" data-close aria-label="Close">✕</button>
+        </header>
+        <div id="drawer-body"></div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" hidden></div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

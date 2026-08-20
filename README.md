@@ -129,6 +129,34 @@ This runs the full workflow: evaluate fit, draft CV + cover letter, review with 
 
 `/reset` is also available, see [Starting over](#starting-over) below.
 
+## Web dashboard
+
+The commands write plain files - a JSON scraper state, a CSV tracker, LaTeX
+drafts, markdown reports. `webapp/` is a local web app that reads them all in
+one place, so you can see the pipeline without opening five files:
+
+```bash
+bun run webapp/src/server.ts --demo   # bundled sample data, read-only
+bun run webapp/src/server.ts          # your workspace, at http://127.0.0.1:4317
+```
+
+Six views: a dashboard (pipeline counts, deadlines inside 7 days, activity), the
+scraped jobs with `/rank`'s scores and filters, the application tracker, the
+drafted CVs and cover letters, the `/upskill` reports, and a read-only profile
+view. It writes only two things - a job's triage status and tracker rows - and
+leaves scoring, drafting and profile edits to the commands that own them.
+
+Zero runtime dependencies (Bun's built-in server, plain ES modules in the
+browser) and loopback-only by default, because it serves personal data without
+authentication. See [`webapp/README.md`](webapp/README.md).
+
+It can also be **deployed to your own domain**: `webapp/deploy/` ships a Docker
+image, Traefik-labelled compose files with automatic TLS, and a GitHub Actions
+workflow that builds to GHCR and pulls on the host. A deployed instance always
+requires a sign-in — password, Google (email-allowlisted), or both — and the
+server refuses to start bound publicly with real data and no way to
+authenticate. See [`webapp/deploy/README.md`](webapp/deploy/README.md).
+
 ## File structure
 
 ```
@@ -180,13 +208,19 @@ ai-job-search/
 │   ├── diplomas/                      # Degree certificates and transcripts
 │   ├── references/                    # Reference letters
 │   └── applications/                  # Past application records (<company>_<role>/)
-├── .github/workflows/ci.yml           # CI: LaTeX smoke compiles, skill lint, CLI typechecks
+├── .github/workflows/ci.yml           # CI: LaTeX smoke compiles, skill lint, CLI + web app typechecks
 ├── salary_lookup.py                   # Salary benchmarking tool (BYO data)
 ├── tools/
 │   ├── convert_salary_excel.py        # Convert salary Excel to JSON
 │   ├── lint_skills.py                 # CI lint for skills, commands, settings.json
 │   ├── security_guards.py             # CI guards: permission allowlist, gitignore rules, manifests
 │   └── README_SALARY_TOOL.md          # Salary tool setup instructions
+├── webapp/                            # Local web dashboard over the workspace files
+│   ├── src/                           # Bun server: JSON API over the data files
+│   ├── public/                        # Front-end (no build step)
+│   ├── sample-data/                   # Demo fixtures for `--demo`
+│   ├── deploy/                        # Docker image, Traefik compose, deploy docs
+│   └── README.md                      # Dashboard usage and what it writes
 ├── job_scraper/                       # Scraper state (seen jobs, results)
 ├── upskill/                           # /upskill report output (markdown reports per run)
 ├── job_search_tracker.csv             # Application tracking spreadsheet
